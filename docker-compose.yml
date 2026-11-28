@@ -1,0 +1,29 @@
+# Local development infrastructure only. Not part of the deployed stack.
+services:
+  postgres:
+    image: postgres:16
+    container_name: banking-postgres
+    environment:
+      POSTGRES_DB: banking
+      POSTGRES_USER: banking
+      POSTGRES_PASSWORD: banking
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  kafka:
+    # Single-node KRaft broker with default config, reachable on localhost:9092
+    image: apache/kafka:3.9.0
+    container_name: banking-kafka
+    ports:
+      - "9092:9092"
+
+  redis:
+    image: redis:7
+    container_name: banking-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres-data:
