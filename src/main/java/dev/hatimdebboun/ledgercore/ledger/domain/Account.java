@@ -16,7 +16,7 @@ import java.util.*;
  * every state change happens in {@link #apply(AccountEvent)}.
  *
  * <p>The moment of each new event comes from the injected {@link Clock}, so the
- *  * aggregate never reads the system clock directly.
+ * aggregate never reads the system clock directly.
  */
 public final class Account {
 
@@ -32,7 +32,7 @@ public final class Account {
     private int version;
     private final List<AccountEvent> uncommittedEvents = new ArrayList<>();
 
-    private Account (Clock clock) {
+    private Account(Clock clock) {
         this.clock = Objects.requireNonNull(clock, "clock cannot be null");
     }
 
@@ -64,7 +64,7 @@ public final class Account {
         record(new FundsDeposited(id, command.amount(), clock.now()));
     }
 
-    /** Reserves funds for a transfer. */
+    /** Reserves funds for a transfer. If the balance is not enough, a TransferRejected event is recorded instead of throwing. */
     public void reserveFunds(ReserveFunds command) {
         requireSameAccount(command.accountId());
         requireValidAmount(command.amount());

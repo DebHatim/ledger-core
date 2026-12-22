@@ -16,7 +16,7 @@ public record Money (BigDecimal amount, Currency currency) {
         Objects.requireNonNull(currency, "Currency must not be null");
         // Returns the default number of decimal for the currency
         int scale = currency.getDefaultFractionDigits();
-        // If the fraction digits are below 0, we throw an exception to indicate that the amount is invalid for the given currency.
+        // Pseudo-currencies (e.g. XXX) return -1: they have no decimal scale, so they cannot hold money
         if (scale < 0) {
             throw new IllegalArgumentException("Currency has no fraction digits defined: " + currency);
         }

@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /** Unique identifier of an account. */
-public record AccountId (UUID value) {
+public record AccountId(UUID value) {
 
     public AccountId {
         Objects.requireNonNull(value, "AccountId value cannot be null");
