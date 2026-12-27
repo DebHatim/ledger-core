@@ -28,8 +28,14 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Runs the event store against a real PostgreSQL started by Testcontainers. */
-@SpringBootTest
+/**
+ * Runs the event store against a real PostgreSQL started by Testcontainers.
+ * Kafka is not needed here, so the outbox publisher and topic creation are switched off.
+ */
+@SpringBootTest(properties = {
+        "ledger.outbox.publisher.enabled=false",
+        "spring.kafka.admin.auto-create=false"
+})
 @Testcontainers
 class JpaEventStoreIntegrationTest {
 
