@@ -1,1 +1,1 @@
-﻿# ledger-core
+﻿# Banking Transaction Core [ 🚧 In development 🚧]
