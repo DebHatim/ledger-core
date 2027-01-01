@@ -40,6 +40,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @SpringBootTest(properties = {
         "ledger.outbox.publisher.enabled=false",
         "spring.kafka.admin.auto-create=false",
+        "spring.kafka.listener.auto-startup=false",
         "fraudcheck.velocity-max-transfers=3"
 })
 @Testcontainers
