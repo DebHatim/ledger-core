@@ -9,7 +9,6 @@ import dev.hatimdebboun.ledgercore.ledger.domain.command.RejectTransfer;
 import dev.hatimdebboun.ledgercore.ledger.domain.command.ReserveFunds;
 import dev.hatimdebboun.ledgercore.ledger.domain.command.TransferFunds;
 import dev.hatimdebboun.ledgercore.ledger.domain.event.TransferRejected;
-import dev.hatimdebboun.ledgercore.shared.AccountId;
 import dev.hatimdebboun.ledgercore.shared.TransferId;
 
 import java.util.Comparator;
@@ -30,13 +29,15 @@ public class TransferFundsHandler {
     private final AccountRepository accounts;
     private final FraudScreening fraudScreening;
     private final TransactionRunner transactions;
+    private final AccountLocks locks;
     private final Clock clock;
 
     public TransferFundsHandler(AccountRepository accounts, FraudScreening fraudScreening,
-                                TransactionRunner transactions, Clock clock) {
+                                TransactionRunner transactions, AccountLocks locks, Clock clock) {
         this.accounts = accounts;
         this.fraudScreening = fraudScreening;
         this.transactions = transactions;
+        this.locks = locks;
         this.clock = clock;
     }
 
@@ -45,6 +46,12 @@ public class TransferFundsHandler {
      * @throws ConcurrencyConflictException if the accounts kept changing after all the attempts
      */
     public TransferResult handle(TransferFunds command) {
+        return locks.withLocks(
+                List.of(command.sourceAccountId(), command.destinationAccountId()),
+                () -> handleWithRetries(command));
+    }
+
+    private TransferResult handleWithRetries(TransferFunds command) {
         int attempt = 1;
         while (true) {
             try {
