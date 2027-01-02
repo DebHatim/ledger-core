@@ -41,6 +41,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
         "ledger.outbox.publisher.enabled=false",
         "spring.kafka.admin.auto-create=false",
         "spring.kafka.listener.auto-startup=false",
+        "ledger.locks.enabled=false",
         "fraudcheck.velocity-max-transfers=3"
 })
 @Testcontainers

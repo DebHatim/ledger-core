@@ -49,7 +49,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Testcontainers
 @SpringBootTest(properties = {
         "ledger.outbox.poll-interval=PT0.2S",
-        "accounts.read-model.retry-interval-ms=100"
+        "accounts.read-model.retry-interval-ms=100",
+        "ledger.locks.enabled=false"
 })
 // Close the Spring context right after this class, while the containers are still running
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
